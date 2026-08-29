@@ -1,0 +1,59 @@
+<html>
+
+<head>
+    <title>Exemplo de Formulário</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <h1>Agenda de endereços</h1>
+        <button onclick="formulario.classList.remove('oculto')">Novo Endereço</button>
+    </header>
+    <main>
+        <form id="formulario" class="oculto">
+            <h2>Dados do Endereço</h2>
+            <label>Cep:
+                <input name="cep" type="text" id="cep" value="" size="10" maxlength="9"
+                    onblur="pesquisacep(this.value);" /></label><br />
+            <label>Rua:
+                <input name="rua" type="text" id="rua" size="60" disabled /></label><br />
+            <label>Bairro:
+                <input name="bairro" type="text" id="bairro" size="40" disabled /></label><br />
+            <label>Cidade:
+                <input name="cidade" type="text" id="cidade" size="40" disabled /></label><br />
+            <label>Estado:
+                <input name="uf" type="text" id="uf" size="2" disabled /></label><br />
+            <label>Número:
+                <input name="numero" type="text" id="numero" size="8" /></label><br />
+            <label>Complemento:
+                <input name="complemento" type="text" id="complemento" size="40" /></label><br />
+            <label>
+                <input type="reset" value="Limpar" />
+                <input type="submit" value="Enviar" />
+            </label>
+        </form>
+        <table>
+            <thead>
+                <tr>
+                    <th>CEP</th>
+                    <th>Rua</th>
+                    <th>Bairro</th>
+                    <th>Cidade</th>
+                    <th>Estado</th>
+                    <th>Número</th>
+                    <th>Complemento</th>
+                </tr>
+            </thead>
+            <tbody id="enderecos"> </tbody>
+        </table>
+    </main>
+    <footer>
+        <button onclick="limpar()">Limpar endereço</button>
+        <button onclick="exportarCSV()">Exportar CSV - Excel</button>
+    </footer>
+</body>
+
+</html>
